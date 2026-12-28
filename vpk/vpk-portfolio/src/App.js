@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import "./App.css";
-import toya from "./toya.JPG";
+import headshot from "./headshot.jpg";
 import resume from "./Victoria_Puck_Karam_Resume_2026.pdf";
 import { BiLogoGithub, BiLogoLinkedinSquare } from "react-icons/bi";
 import { MdOutlineMailOutline } from "react-icons/md";
@@ -15,6 +15,7 @@ function App() {
   const [navScrolled, setNavScrolled] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
   const [selectedTimelineEvent, setSelectedTimelineEvent] = useState(null);
+  const [activeSlide, setActiveSlide] = useState(0);
 
 
   useEffect(() => {
@@ -27,19 +28,17 @@ function App() {
     <div className="App">
       <HeroSection />
 <main className="content">
-  <Section id="projects" title="">
+  <Section id="intro" title="">
 <div className="section-intro">
   Below you'll find a showcase of projects, awards, and experiences. Click on any item to learn more.
 </div>
-  <div className="projects-wrapper">
-  </div>
 </Section>
   <Section id="projects" title="">
     <div className="projects-wrapper">
       <div className="slider-column">
-         <h1>Projects</h1>
-        <Slider {...settings}>
-          {projects.map((proj) => (
+         <h2 className="section-heading">Projects</h2>
+        <Slider {...settings} beforeChange={(_, next) => setActiveSlide(next)}>
+          {projects.map((proj, idx) => (
             <ProjectCard
               key={proj.id}
               title={proj.title}
@@ -48,12 +47,13 @@ function App() {
               icon1={proj.icon1}
               icon2={proj.icon2}
               icon3={proj.icon3}
+              active={idx === activeSlide}
               onClick={() => setSelectedProject(proj)}
             />
           ))}
         </Slider>
 <div className="awards-column">
-  <h1>Awards & Certifications</h1>
+  <h2 className="section-heading">Awards & Certifications</h2>
   <div className="awards-wrapper">
     {awards.map((award) => {
       if (award.type === "badge") {
@@ -91,7 +91,7 @@ function App() {
 
       </div>
       <div className="text-column">
-        <h1>Experience</h1>
+        <h2 className="section-heading">Experience</h2>
         <div className="timeline-wrapper">
           {timelineData.map((event) => (
             <TimelineEvent
@@ -133,21 +133,105 @@ function HeroSection() {
       <SocialIcons />
       <div className="hero-text">
         <h1 className="hero-name">Victoria Puck-Karam</h1>
-        <h3 className="hero-title"> Software Engineer & Data Scientist</h3>
+        <p className="hero-title">Software Engineer | Backend & AI Systems</p>
         <p className="hero-blurb">
           Building scalable backend systems and AI-powered platforms that drive real-world impact.
         </p>
         <a href={resume} 
         target="_blank"
+        rel="noopener noreferrer"
         className="resume-button">
         See Resume
         </a>
 
       </div>
       <div className="hero-photo">
-        <img src={toya} alt="Victoria Puck-Karam" />
+        <img src={headshot} alt="Victoria Puck-Karam" />
       </div>
     </section>
+  );
+}
+
+// Lets a clickable card be opened with Enter or Space as well as the mouse.
+function cardButtonProps(onClick, focusable = true) {
+  return {
+    onClick,
+    role: "button",
+    tabIndex: focusable ? 0 : -1,
+    "aria-haspopup": "dialog",
+    onKeyDown: (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        onClick();
+      }
+    },
+  };
+}
+
+// Shared pop-up: closes on Escape, keeps keyboard focus inside while open,
+// and returns focus to the card that opened it.
+function Modal({ label, onClose, children }) {
+  const contentRef = useRef(null);
+  const closeRef = useRef(null);
+  const onCloseRef = useRef(onClose);
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  });
+
+  useEffect(() => {
+    const opener = document.activeElement;
+    closeRef.current.focus();
+
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        onCloseRef.current();
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const focusable = contentRef.current.querySelectorAll("a[href], button");
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (!contentRef.current.contains(document.activeElement)) {
+        e.preventDefault();
+        first.focus();
+      } else if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      if (opener && opener.focus) opener.focus({ preventScroll: true });
+    };
+  }, []);
+
+  return (
+    <div className="modal-overlay" onClick={onClose}>
+      <div
+        className="modal-content"
+        ref={contentRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label={label}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button
+          className="close-button"
+          ref={closeRef}
+          onClick={onClose}
+          aria-label="Close"
+        >
+          &times;
+        </button>
+        {children}
+      </div>
+    </div>
   );
 }
 
@@ -155,10 +239,7 @@ function TimelineEvent({ event, onClick }) {
   return (
     <div
       className="timeline-event"
-      onClick={onClick}
-      role="button"
-      tabIndex={0}
-      onKeyDown={(e) => e.key === "Enter" && onClick()}
+      {...cardButtonProps(onClick)}
     >
       <div className="timeline-header">
         <h3 className="company-name">{event.company}</h3>
@@ -177,11 +258,7 @@ function TimelineEvent({ event, onClick }) {
 
 function TimelineModal({ event, onClose }) {
   return (
-    <div className="modal-overlay" onClick={onClose}>
-      <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-        <button className="close-button" onClick={onClose}>
-          &times;
-        </button>
+    <Modal label={`${event.role}, ${event.company}`} onClose={onClose}>
 
        
         {event.company && (
@@ -190,8 +267,6 @@ function TimelineModal({ event, onClose }) {
         {event.role && (
           <h4 className="role-title">{event.role}</h4>
         )}
-
-        <h2>{event.title}</h2>
 
         <ul className="modal-bullets">
           {event.details.bullets.map((bullet, idx) => (
@@ -209,8 +284,7 @@ function TimelineModal({ event, onClose }) {
             View More
           </a>
         )}
-      </div>
-    </div>
+    </Modal>
   );
 }
 
@@ -219,18 +293,18 @@ function TimelineModal({ event, onClose }) {
 function Section({ title, children, id }) {
   return (
     <section id={id} className="page-section fade-section">
-      <h2>{title}</h2>
+      {title && <h2>{title}</h2>}
       {children}
     </section>
   );
 }
 
-function ProjectCard({ title, description, color, onClick, icon1, icon2, icon3 }) {
+function ProjectCard({ title, description, color, active, onClick, icon1, icon2, icon3 }) {
   return (
     <div
       className="card"
       style={{ backgroundColor: color }}
-      onClick={onClick}
+      {...cardButtonProps(onClick, active)}
     >
       <div className="card-text">
         <h3>{title}</h3>
@@ -250,11 +324,7 @@ function ProjectCard({ title, description, color, onClick, icon1, icon2, icon3 }
 
 function ProjectModal({ project, onClose }) {
   return (
-    <div className="modal-overlay" onClick={onClose}>
-      <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-        <button className="close-button" onClick={onClose}>
-          &times;
-        </button>
+    <Modal label={project.title} onClose={onClose}>
         <h2>{project.title}</h2>
         <p className="modal-description">{project.description}</p>
 
@@ -278,21 +348,20 @@ function ProjectModal({ project, onClose }) {
 
         <h3>{project.lastTitle}</h3>
         <p>{project.outcomes}</p>
-      </div>
-    </div>
+    </Modal>
   );
 }
 
 function SocialIcons() {
   return (
     <div className="social-icons">
-      <a href="mailto:vbp5103@gmail.com" target="_blank" rel="noopener noreferrer">
+      <a href="mailto:vbp5103@gmail.com" aria-label="Email">
         <MdOutlineMailOutline size={35} />
       </a>
-      <a href="https://www.linkedin.com/in/victoriapuckkaram/" target="_blank" rel="noopener noreferrer">
+      <a href="https://www.linkedin.com/in/victoriapuckkaram/" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
         <BiLogoLinkedinSquare size={35} />
       </a>
-      <a href="https://github.com/victoriapuck15" target="_blank" rel="noopener noreferrer">
+      <a href="https://github.com/victoriapuck15" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
         <BiLogoGithub size={35} />
       </a>
     </div>
@@ -302,7 +371,7 @@ function SocialIcons() {
 const settings = {
   dots: true,
   arrows: true,
-  infinite: true,
+  infinite: false,
   speed: 500,
   slidesToShow: 1,
   centerPadding: '0px',

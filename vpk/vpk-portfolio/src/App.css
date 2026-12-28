@@ -64,7 +64,7 @@ html, body, .App {
   font-style: italic;
   font-weight: 400;
   font-size: 1rem;
-  color: #FAF9F6AA;
+  color: #FAF9F6E6;
   margin-top: 10px;
   line-height: 1.4;
 }
@@ -220,6 +220,34 @@ html, body, .App {
   z-index: 2;
 }
 
+.slick-prev.slick-disabled:before,
+.slick-next.slick-disabled:before {
+  opacity: 0.35 !important;
+}
+
+/* ---------------- HEADINGS & FOCUS ---------------- */
+
+.section-heading {
+  font-size: 2rem;
+  margin: 0.67em 0;
+}
+
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible {
+  outline: 3px solid #1F6FB2;
+  outline-offset: 3px;
+}
+
+.card:focus-visible {
+  outline-color: #FAF9F6;
+  outline-offset: -8px;
+}
+
+.hero a:focus-visible {
+  outline-color: #FAF9F6;
+}
+
 /* ---------------- SECTION INTRO ---------------- */
 
 .section-intro {
@@ -228,8 +256,10 @@ html, body, .App {
   text-overflow: clip !important;
   white-space: normal !important;
   font-style: italic;
+  margin-top: 2rem;
   margin-bottom: 0.75rem;
-  color: #4C6663AA;
+  padding: 0 24px;
+  color: #4C6663;
   font-size: 1.2rem;
   line-height: 1.5;
 }
@@ -331,7 +361,7 @@ html, body, .App {
 
 .modal-links a {
   word-break: break-word; /* ensures long URLs break properly */
-  color: #4C6663AA;
+  color: #4C6663;
   text-decoration: underline;
   font-weight: 500;
 }
@@ -362,20 +392,19 @@ html, body, .App {
   gap: 40px;
   max-width: 1200px;
   margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
   align-items: flex-start;
 }
 
 .slider-column {
-  flex: 0 0 40%;
-  max-width: 40%;
-  min-width: 300px;
-  margin-right: 30px;
+  flex: 2 1 0;
+  min-width: 0;
 }
 
 .text-column {
-  flex: 0 0 60%;
-  max-width: 60%;
-  min-width: 300px;
+  flex: 3 1 0;
+  min-width: 0;
 }
 
 /* ---------------- TIMELINE & AWARDS ---------------- */
@@ -551,7 +580,8 @@ MOBILE STYLES
   }
   .slider-column,
   .text-column {
-    max-width: 100%;
+    flex: none;
+    width: 100%;
   }
 
   .slick-prev:before,

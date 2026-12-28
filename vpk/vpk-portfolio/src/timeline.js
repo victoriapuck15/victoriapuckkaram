@@ -4,15 +4,15 @@ const timelineData = [
     id: 1,
     company: "JPMorgan Chase & Co.",
     role: "Software Engineer II",
-    description: "Top 5% global Software Engineer II driving AI-powered platform modernization, transforming monoliths into scalable microservices, and delivering LLM solutions that scaled to thousands of users.",
+    description: "Recognized in the top 5% of early-career software engineers globally. Building GraphQL services, GraphRAG search, and LLM platforms that unify enterprise data and speed up incident root-cause analysis.",
     skills: ["devicon-spring-original","devicon-amazonwebservices-plain-wordmark","devicon-terraform-plain","devicon-jenkins-plain","devicon-python-plain","devicon-docker-plain","devicon-maven-plain","devicon-react-original", "devicon-dynatrace-plain","devicon-cucumber-plain","devicon-powershell-plain","devicon-javascript-plain", "devicon-splunk-original-wordmark","devicon-bash-plain" ],
     details: {
     bullets: [
       "Recognized in the top 5% of global early-career software engineers and fast-tracked for promotion based on performance and impact.",
-      "Architected an internal LLM platform using RAG architecture and MCP servers, enabling scalable semantic retrieval across enterprise knowledge system to accelerate incident root-cause analysis.", 
-      "Migrated a legacy monolith to a cloud-native microservices architecture, improving system reliability and deployment velocity.", 
-      "Scaled internal developer platform to support 922% user growth, increasing infrastructure capacity, and improving system reliability."
-
+      "Designed and implemented a GraphQL read service with Automated Persisted Queries, a DataLoader-based batching architecture enforcing N+1 prevention, and a GraphQL read contract across a distributed microservice platform, integrated with 14 fulfillment services.",
+      "Unified a fragmented enterprise data catalog with a GraphRAG platform that ingests over 175K records across 6 sources, with a tool-calling retrieval agent over hybrid BM25 + k-NN search, abbreviation expansion, MMR diversity re-ranking, and graph-derived ranking signals.",
+      "Architected an internal LLM platform using RAG architecture and MCP servers, enabling scalable semantic retrieval across enterprise knowledge systems to accelerate incident root-cause analysis.",
+      "Continued the monolith migration and internal developer platform scaling begun as a Software Engineer I."
       ],
     },
   },
@@ -27,8 +27,10 @@ const timelineData = [
     
       "Delivered full-stack internal tools with Java Spring, Terraform, Python, and AWS, eliminating bottlenecks in the Home Lending loan delivery pipeline and saving hundreds of engineering hours annually.",
       "Translated complex regulatory and financial logic into backend automation using JS; deployed solutions that saved millions in compliance costs.",
-      "Built and maintained resilient CI/CD infrastructure with Spinnaker and Jenkins, integrating contract, performance,and chaos testing to ensure safe, stable production releases",
-      "Implemented advanced observability tooling with CloudWatch, enabling real-time performance monitoring and reducing mean time to resolution (MTTR)",
+      "Migrated a legacy monolith to a cloud-native microservices architecture, improving system reliability and deployment velocity.",
+      "Scaled internal developer platform to support 922% user growth, increasing infrastructure capacity, and improving system reliability.",
+      "Built and maintained resilient CI/CD infrastructure with Spinnaker and Jenkins, integrating contract, performance, and chaos testing to ensure safe, stable production releases.",
+      "Implemented advanced observability tooling with CloudWatch, enabling real-time performance monitoring and reducing mean time to resolution (MTTR).",
       "Developed a privileged access management system for a SaaS platform, automating configurations and reducing deployment time across environments."
       ],
     },
@@ -51,7 +53,7 @@ const timelineData = [
     id: 4,
     company: "JPMorgan Chase & Co.",
     role: "Software Engineer Intern",
-    description: "Engineered high-throughput Spring Boot microservices integrated with Kafka and deployed on Kubernetes via Jenkins, achieving real-time data ingestion",
+    description: "Engineered high-throughput Spring Boot microservices integrated with Kafka and deployed on Kubernetes via Jenkins, achieving real-time data ingestion.",
     skills: ["devicon-spring-original","devicon-apachekafka-original" ,"devicon-cucumber-plain","devicon-jenkins-plain","devicon-git-plain","devicon-junit-plain","devicon-kubernetes-plain","devicon-sqlite-plain","devicon-swagger-plain"],
     details: {
     bullets: [

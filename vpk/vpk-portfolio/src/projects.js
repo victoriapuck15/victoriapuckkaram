@@ -3,7 +3,7 @@ const projects = [
     {
       id: "cmci",
       title: "CMCI Index",
-      description: "A quantative Macroeconomic proxy approach to consumer confience analysis.",
+      description: "A quantitative macroeconomic proxy approach to consumer confidence analysis.",
       color: "#5B2E48",
       links: [
         { label: "Read the Paper", url: "https://drive.google.com/file/d/1ObbHE_9tV2TSpth2O1NMAj43ylXojrQ8/view?usp=sharing" },
@@ -22,19 +22,19 @@ const projects = [
       icon2: "devicon-matlab-plain",
       icon3: "devicon-r-plain",
       lastTitle: 'Findings',
-      outcomes: `The Consumer Sentiment Index (CSI) is a pivotal indicator of consumer confidence and perception regarding current and future economic conditions. In the correlation analysis between the CSI and CMCI the correlation coefficient is 0.65, indicating a moderately positive correlation. The associated p-value is extremely small (3.29 × 10−12), leading to the conclusion that the is statistically significant. Therefore, there is compelling evidence to suggest a meaningful relationship between the CSI and the CMCI.`
+      outcomes: `The Consumer Sentiment Index (CSI) is a pivotal indicator of consumer confidence and perception regarding current and future economic conditions. In the correlation analysis between the CSI and CMCI the correlation coefficient is 0.65, indicating a moderately positive correlation. The associated p-value is extremely small (3.29 × 10⁻¹²), leading to the conclusion that the correlation is statistically significant. Therefore, there is compelling evidence to suggest a meaningful relationship between the CSI and the CMCI.`
     },
     {
       id: "dashboard",
       title: "Demand Execution Dashboard",
       description: "MAXAR Intelligence Supply & Demand Analysis Project.",
-      color: "#76A9C4",
+      color: "#3F7189",
       links: [
         { label: "See More", url: "https://drive.google.com/drive/folders/1YgmUqo43jz-3qp-Q8TT3UiiCqzI-7dkl?usp=sharing" }
       ],
       section1: "Research Question",
       researchQuestion: `How can data visualization optimize supply & demand tracking in real-time?`,
-      techniques: ["PyMc", "Scikit Learn", "NumPy", "Seaborn","matplotlib"],
+      techniques: ["PyMC", "Scikit Learn", "NumPy", "Seaborn","matplotlib"],
       outcomes: `A comprehensive dashboard to support the sales team in contract seeking, sales/building prospects, and improving customer
 expectations by leveraging global supply and demand data.`,
       lastTitle: 'Outcomes',
@@ -46,7 +46,7 @@ expectations by leveraging global supply and demand data.`,
       id: "x-read",
       title: "X-READ",
       description: "A Neural Network to identify abnormalities in x-ray scans.",
-      color: "#A6B07E",
+      color: "#66713F",
       links: [
         { label: "GitHub Repo", url: "https://github.com/victoriapuck15/X-READ" }, 
         {label:"Poster", url:"https://drive.google.com/file/d/1ZavHCWvJKOxp-zUN3faMHfiI_-sx0IpG/view?usp=sharing"}
@@ -58,13 +58,13 @@ expectations by leveraging global supply and demand data.`,
       icon2: "devicon-python-plain",
       icon3: "devicon-keras-plain",
       lastTitle: 'Outcomes',
-      outcomes: `CNN was able to classify the illness exhibited in the inputted x-ray image in seconds with an accuracy of 65-75% on average . The most accurately diagnosed illness was that of X-rays that exhibited a visible mass, and exhibited an accuracy of 91%.`
+      outcomes: `CNN was able to classify the illness exhibited in the inputted x-ray image in seconds with an accuracy of 65-75% on average. The most accurately diagnosed illness was that of X-rays that exhibited a visible mass, and exhibited an accuracy of 91%.`
     },
     {
       id: "healthcare-accessibility",
       title: "Digital Healthcare Accessibility Project",
       description: "Leveraging web scraping to perform accessibility analysis.",
-      color: "#B86F52",
+      color: "#9A5238",
       links: [
         { label: "GitHub Repo", url: "https://github.com/victoriapuck15/Webscraping" }
       ],
@@ -75,13 +75,13 @@ expectations by leveraging global supply and demand data.`,
       icon2: "devicon-jupyter-plain-wordmark",
       icon3: "devicon-pypi-plain",
       lastTitle: 'Outcomes',
-      outcomes: `Research highlighted key, recurring painpoints for users with disabilities, to be included in published report. `
+      outcomes: `Research highlighted key, recurring pain points for users with disabilities, to be included in published report. `
     },
         {
       id: "spot-suggest",
       title: "Spot-Suggest",
       description: "Using Machine Learning to predict and recommend users songs based on their listening history and corresponding metrics",
-      color: "#CC8A89",
+      color: "#A05756",
       links: [
         { label: "GitHub Repo", url: "https://github.com/victoriapuck15/Spot-Suggest" }
       ],
