@@ -32,7 +32,7 @@ export const areas = [
     name: "Cloud",
     linkText: "See my cloud work",
     angle: 90,
-    text: "Everything I build as a software engineer runs in the cloud, leveraging Iac (Terraform) to manage infrastructure.",
+    text: "Everything I build as a software engineer runs in the cloud, leveraging IaC (Terraform) to manage infrastructure.",
     skills: ["Kubernetes", "Terraform", "Docker", "AWS"],
     opens: ["work", 1],
   },
@@ -82,7 +82,7 @@ export const sections = {
           ["Infrastructure.", "Everything runs on AWS, with the infrastructure written as code in Terraform."],
           ["API performance.", "Automated Persisted Queries and DataLoader batching eliminate N+1 queries."],
         ],
-        tools: ["LangGraph", "GraphQL", "SPARQL", "Python", "Java Spring", "AWS", "Terraform", "Docker", "Jenkins", "Splunk", "Dynatrace"],
+        tools: ["LangGraph", "GraphQL", "SPARQL", "Python", "Flask", "Java Spring", "AWS", "Terraform", "Docker", "Jenkins", "Splunk", "Dynatrace"],
       },
       {
         name: "Software Engineer I",
