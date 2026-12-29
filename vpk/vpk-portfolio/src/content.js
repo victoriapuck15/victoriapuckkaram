@@ -32,7 +32,7 @@ export const areas = [
     name: "Cloud",
     linkText: "See my cloud work",
     angle: 90,
-    text: "Everything I build as a software engineer runs in the cloud, with its infrastructure written as code in Terraform.",
+    text: "Everything I build as a software engineer runs in the cloud, leveraging Iac (Terraform) to manage infrastructure.",
     skills: ["Kubernetes", "Terraform", "Docker", "AWS"],
     opens: ["work", 1],
   },
