@@ -2,10 +2,11 @@
 
 // The landing graph. Each area sits on the inner ring and its skills sit on the outer ring.
 // angle: degrees around the circle, with -90 at the top.
-// opens: where "See this work" goes, as [section, position in that section's list].
+// opens: where the linkText button goes, as [section, position in that section's list].
 export const areas = [
   {
     name: "AI systems",
+    linkText: "See my AI work",
     angle: -90,
     text: "I build AI agents and tools that automate manual work and help people find answers faster.",
     skills: ["Vector search", "LangGraph", "GraphRAG", "MCP servers"],
@@ -13,6 +14,7 @@ export const areas = [
   },
   {
     name: "Backend",
+    linkText: "See my backend work",
     angle: -30,
     text: "I design services that give many systems one consistent way to share data.",
     skills: ["Microservices", "Java Spring", "GraphQL", "Kafka"],
@@ -20,6 +22,7 @@ export const areas = [
   },
   {
     name: "Frontend",
+    linkText: "See my frontend work",
     angle: 30,
     text: "I build interfaces in React that make complex tools simpler to use.",
     skills: ["TypeScript", "JavaScript", "React", "Jest"],
@@ -27,6 +30,7 @@ export const areas = [
   },
   {
     name: "Cloud",
+    linkText: "See my cloud work",
     angle: 90,
     text: "Everything I build as a software engineer runs in the cloud, with its infrastructure written as code in Terraform.",
     skills: ["Kubernetes", "Terraform", "Docker", "AWS"],
@@ -34,6 +38,7 @@ export const areas = [
   },
   {
     name: "DevOps",
+    linkText: "See my DevOps work",
     angle: 150,
     text: "I automate releases and routine work, test for failure and monitor live systems.",
     skills: ["Observability", "Chaos testing", "Scripting", "CI/CD"],
@@ -41,6 +46,7 @@ export const areas = [
   },
   {
     name: "Data",
+    linkText: "See my data work",
     angle: 210,
     text: "I design pipelines that collect, clean and prepare data, so the tools built on it can be trusted.",
     skills: ["SQL", "Python", "SPARQL", "Data pipelines"],
@@ -61,7 +67,7 @@ export const sections = {
         name: "Software Engineer II",
         sub: "JPMorgan Chase, 2026 to present",
         meta: "JPMorgan Chase, January 2026 to present",
-        lead: "I build AI workflows and backend services that take manual work and guesswork out of complex processes.",
+        lead: "I architect AI systems that read documents, make decisions and search millions of records.",
         points: [
           ["Multi-step AI agents.", "Co-architected a LangGraph workflow that reads documents and automates decisions, and built extraction and integration components. It cut customer turnaround from days to seconds."],
           ["GraphRAG data catalog.", "Unified 2.5 million records from 7 sources, searchable through an AI agent. I designed the whole data pipeline on my own."],
@@ -82,7 +88,7 @@ export const sections = {
         name: "Software Engineer I",
         sub: "JPMorgan Chase, 2024 to 2026",
         meta: "JPMorgan Chase, August 2024 to January 2026",
-        lead: "I built internal tools for business and engineering teams, and modernized the systems behind them.",
+        lead: "I shipped across the full stack, from React interfaces to Terraform infrastructure, for business and engineering teams.",
         points: [
           ["Automation platform.", "Shipped a full-stack platform of configuration and data tools, growing adoption over 1,600% and saving hundreds of engineering hours a year."],
           ["User interfaces.", "Built the front end of internal tools in React, with JavaScript and TypeScript."],
@@ -103,7 +109,7 @@ export const sections = {
         name: "Software Engineering Consultant",
         sub: "Out2Win, 2023",
         meta: "Out2Win, September to November 2023",
-        lead: "I built the data collection behind a startup’s AI-powered athlete marketing system.",
+        lead: "I built the data engine behind an AI startup’s athlete marketing platform.",
         points: [
           ["Automated collection.", "Built pipelines that gather athlete data from the web."],
           ["Social media data.", "Added Instagram and TikTok engagement and follower data to athlete profiles."],
@@ -118,7 +124,7 @@ export const sections = {
         name: "Software Engineer Intern",
         sub: "JPMorgan Chase, 2023",
         meta: "JPMorgan Chase, June to August 2023",
-        lead: "I built a service that processes over 10,000 messages a minute.",
+        lead: "As an intern, I built a real-time service that handles more than 10,000 events a minute.",
         points: [
           ["Real-time processing.", "Decrypts, reads and stores events from multiple data streams as they arrive."],
           ["Pipeline management.", "Built and deployed a service that more than 20 developer teams could use to manage data pipelines."],
@@ -134,7 +140,7 @@ export const sections = {
         name: "Data Science Intern",
         sub: "Maxar Technologies, 2022",
         meta: "Maxar Technologies, May to August 2022",
-        lead: "I turned large sales and geospatial data sets into a dashboard for the sales team.",
+        lead: "I built the pipelines and dashboard that put geospatial sales data in front of decision-makers.",
         points: [
           ["Decision support.", "Built an ESRI dashboard on geospatial sales data for sales and intelligence teams."],
           ["Working across teams.", "Translated requests from clients, product managers and sales into technical tasks."],

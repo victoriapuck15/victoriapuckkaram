@@ -125,6 +125,11 @@ function SkillGraph({ areas, active, onSelect, narrow, photo }) {
         const hy = cy + hub.y * grow;
         line(cx, cy, hx, hy, on ? BLUE(1) : PALE(0.45), on ? 2 : 1);
         place(hubRefs.current[i], hx, hy);
+        // Until an area is chosen, light runs out to all of them as an invitation.
+        if (activeRef.current === null && moving && grow === 1) {
+          const run = (time * 0.4 + i / hubs.length) % 1;
+          dot(cx + hub.x * run, cy + hub.y * run, 3.5, PALE(Math.sin(run * Math.PI)));
+        }
         if (on) {
           arc(outer, hub.angle - hub.spread * grow, hub.angle + hub.spread * grow, BLUE(1), 2);
         }

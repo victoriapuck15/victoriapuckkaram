@@ -6,6 +6,7 @@ import {
   FaArrowUpRightFromSquare,
   FaAward,
   FaChalkboardUser,
+  FaChevronDown,
   FaChevronLeft,
   FaChevronRight,
   FaEnvelope,
@@ -52,7 +53,8 @@ function scrollToElement(element) {
 function App() {
   const narrow = useNarrow();
   const workRef = useRef(null);
-  const [area, setArea] = useState(0);
+  // The area chosen on the graph, or null until someone picks one.
+  const [area, setArea] = useState(null);
   // Which tab and entry are showing. "open" only matters on narrow screens.
   const [view, setView] = useState({ tab: "work", index: 0, open: false });
 
@@ -71,16 +73,6 @@ function App() {
           </h1>
           <p className="landing-title">Backend and AI engineer</p>
           <div className="landing-links">
-            <a
-              className="primary-link"
-              href="#work"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToElement(workRef.current);
-              }}
-            >
-              See my work
-            </a>
             <a className="resume-link" href={resume} target="_blank" rel="noopener noreferrer">
               Resume
             </a>
@@ -120,15 +112,35 @@ function App() {
 
         <div className="area-note">
           <div aria-live="polite">
-            <p>
-              <strong>{areas[area].name}.</strong> {areas[area].text}
-            </p>
-            <p className="area-skills">{areas[area].skills.join(", ")}</p>
+            {area === null ? (
+              <p>Select an area to see what I do.</p>
+            ) : (
+              <>
+                <p>
+                  <strong>{areas[area].name}.</strong> {areas[area].text}
+                </p>
+                <p className="area-skills">{areas[area].skills.join(", ")}</p>
+              </>
+            )}
           </div>
-          <button type="button" className="text-button" onClick={openArea}>
-            See this work
-          </button>
+          {area !== null && (
+            <button type="button" className="text-button" onClick={openArea}>
+              {areas[area].linkText}
+            </button>
+          )}
         </div>
+
+        <a
+          className="scroll-cue"
+          href="#work"
+          aria-label="Go to experience and projects"
+          onClick={(e) => {
+            e.preventDefault();
+            scrollToElement(workRef.current);
+          }}
+        >
+          <FaChevronDown aria-hidden="true" />
+        </a>
       </header>
 
       <Work workRef={workRef} narrow={narrow} view={view} setView={setView} />

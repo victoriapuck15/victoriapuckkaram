@@ -120,9 +120,9 @@ button {
   gap: 4px;
 }
 
-.primary-link {
+.resume-link {
   margin-right: 10px;
-  padding: 11px 22px;
+  padding: 11px 26px;
   border-radius: 5px;
   background: var(--paper);
   color: #3B524F;
@@ -130,15 +130,28 @@ button {
   text-decoration: none;
 }
 
-.primary-link:hover {
+.resume-link:hover {
   background: var(--blue);
 }
 
-.resume-link {
-  margin-right: 6px;
-  padding: 10px;
+/* The arrow at the bottom that leads down to the work. */
+.scroll-cue {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-left: -22px;
   color: var(--paper);
-  text-underline-offset: 5px;
+  font-size: 22px;
+}
+
+.scroll-cue:hover {
+  color: var(--blue);
 }
 
 .social-links {
@@ -155,7 +168,6 @@ button {
   font-size: 26px;
 }
 
-.resume-link:hover,
 .social-links a:hover {
   color: var(--blue);
 }
@@ -459,8 +471,11 @@ button {
     font-size: 20px;
   }
 
-  .social-links {
-    margin-left: -10px;
+  .scroll-cue {
+    right: 14px;
+    bottom: 14px;
+    left: auto;
+    margin-left: 0;
   }
 
   .graph {
