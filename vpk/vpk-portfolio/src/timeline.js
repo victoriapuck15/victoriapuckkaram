@@ -4,13 +4,15 @@ const timelineData = [
     id: 1,
     company: "JPMorgan Chase & Co.",
     role: "Software Engineer II",
-    description: "Recognized in the top 5% of early-career software engineers globally. Building GraphQL services, GraphRAG search, and LLM platforms that unify enterprise data and speed up incident root-cause analysis.",
+    description: "Recognized in the top 5% of early-career software engineers globally. Building AI agent workflows, GraphRAG search, and backend services that automate manual work and unify enterprise data.",
     skills: ["devicon-spring-original","devicon-amazonwebservices-plain-wordmark","devicon-terraform-plain","devicon-jenkins-plain","devicon-python-plain","devicon-docker-plain","devicon-maven-plain","devicon-react-original", "devicon-dynatrace-plain","devicon-cucumber-plain","devicon-powershell-plain","devicon-javascript-plain", "devicon-splunk-original-wordmark","devicon-bash-plain" ],
     details: {
     bullets: [
       "Recognized in the top 5% of global early-career software engineers and fast-tracked for promotion based on performance and impact.",
-      "Designed and implemented a GraphQL read service with Automated Persisted Queries, a DataLoader-based batching architecture enforcing N+1 prevention, and a GraphQL read contract across a distributed microservice platform, integrated with 14 fulfillment services.",
-      "Unified a fragmented enterprise data catalog with a GraphRAG platform that ingests over 175K records across 6 sources, with a tool-calling retrieval agent over hybrid BM25 + k-NN search, abbreviation expansion, MMR diversity re-ranking, and graph-derived ranking signals.",
+      "Helped drive the design and architecture of a multi-step LangGraph agent workflow and built parts of it, automating business users' manual workflows to deliver results to customers faster.",
+      "Designed and implemented a GraphQL read service for a centralized platform connecting fulfillment services, using Automated Persisted Queries and DataLoader-based batching to prevent N+1 queries.",
+      "Unified a fragmented enterprise data catalog with a GraphRAG platform and tool-calling retrieval agent over hybrid BM25 + k-NN search, abbreviation expansion, MMR diversity re-ranking, and graph-derived ranking signals.",
+      "Independently designed and architected the platform's end-to-end data pipeline, handling ingestion and preprocessing of over 175K records across 6 sources.",
       "Architected an internal LLM platform using RAG architecture and MCP servers, enabling scalable semantic retrieval across enterprise knowledge systems to accelerate incident root-cause analysis.",
       "Continued the monolith migration and internal developer platform scaling begun as a Software Engineer I."
       ],
