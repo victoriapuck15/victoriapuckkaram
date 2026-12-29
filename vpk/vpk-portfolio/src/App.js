@@ -18,6 +18,7 @@ import {
 } from "react-icons/fa6";
 import { areas, sections } from "./content";
 import SkillGraph from "./SkillGraph";
+import toolIcons from "./toolIcons";
 
 const linkIcons = {
   github: FaGithub,
@@ -251,17 +252,46 @@ function Entry({ item, onBack, backRef }) {
         <h2>{item.name}</h2>
         <p className="entry-meta">{item.meta}</p>
       </div>
-      {!showTech && <p className="entry-lead">{item.lead}</p>}
-      {points.map(([heading, text]) => (
-        <p key={heading}>
-          <strong>{heading}</strong> {text}
-        </p>
-      ))}
-      {showTech && item.tools && (
-        <p>
-          <strong>Tools.</strong> {item.tools.join(", ")}
-        </p>
+      {item.tech && (
+        <div className={showTech ? "view-switch on-tech" : "view-switch"} role="group" aria-label="Level of detail">
+          <button type="button" aria-pressed={!showTech} onClick={() => setShowTech(false)}>
+            Overview
+          </button>
+          <button type="button" aria-pressed={showTech} onClick={() => setShowTech(true)}>
+            Technical detail
+          </button>
+        </div>
       )}
+      <div className="entry-body" key={showTech ? "tech" : "overview"}>
+        {!showTech && <p className="entry-lead">{item.lead}</p>}
+        {points.map(([heading, text]) => (
+          <p key={heading}>
+            <strong>{heading}</strong> {text}
+          </p>
+        ))}
+        {showTech && item.tools && (
+          <ul className="tool-list" aria-label="Tools">
+            {item.tools.map((tool) => {
+              const Logo = toolIcons[tool];
+              const isImage = typeof Logo === "string";
+              const stencil = isImage ? `url("${Logo}")` : undefined;
+              return (
+                <li key={tool}>
+                  {isImage && (
+                    <span
+                      className="tool-image"
+                      style={{ WebkitMaskImage: stencil, maskImage: stencil }}
+                      aria-hidden="true"
+                    />
+                  )}
+                  {Logo && !isImage && <Logo aria-hidden="true" />}
+                  {tool}
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </div>
       {item.links && (
         <div className="entry-links">
           {item.links.map(([icon, label, href]) => {
@@ -280,11 +310,6 @@ function Entry({ item, onBack, backRef }) {
             );
           })}
         </div>
-      )}
-      {item.tech && (
-        <button type="button" className="text-button" onClick={() => setShowTech(!showTech)}>
-          {showTech ? "Back to overview" : "Technical detail"}
-        </button>
       )}
     </section>
   );

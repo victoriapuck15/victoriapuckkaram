@@ -394,6 +394,79 @@ button {
   color: var(--muted);
 }
 
+/* The highlight slides behind whichever view is showing. */
+.view-switch {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-self: flex-start;
+  padding: 4px;
+  border-radius: 26px;
+  background: #E4EAE7;
+}
+
+.view-switch::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc(50% - 4px);
+  border-radius: 22px;
+  background: var(--green);
+  transition: transform 0.32s cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+
+.view-switch.on-tech::before {
+  transform: translateX(100%);
+}
+
+.view-switch button {
+  position: relative;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 22px;
+  background: transparent;
+  color: var(--text);
+  font-weight: 600;
+  white-space: nowrap;
+  transition: color 0.2s ease-out;
+}
+
+.view-switch button[aria-pressed="true"] {
+  color: var(--paper);
+}
+
+.entry-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Only after the switch is used, the new text slides in from that side. */
+.view-switch.on-tech + .entry-body {
+  animation: from-right 0.32s ease-out;
+}
+
+@keyframes from-right {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .view-switch::before,
+  .view-switch button {
+    transition: none;
+  }
+
+  .view-switch.on-tech + .entry-body {
+    animation: none;
+  }
+}
+
 .entry-lead {
   font-size: 19px;
   line-height: 1.45;
@@ -401,6 +474,39 @@ button {
 
 .entry strong {
   color: var(--ink);
+}
+
+.tool-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(134px, 1fr));
+  gap: 14px 16px;
+  margin: 6px 0 0;
+  padding: 20px 0 0;
+  border-top: 1px solid #D5DDDA;
+  list-style: none;
+}
+
+.tool-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.25;
+}
+
+.tool-list svg,
+.tool-image {
+  flex: none;
+  width: 30px;
+  height: 24px;
+  color: var(--green);
+}
+
+.tool-image {
+  background: currentColor;
+  -webkit-mask: center / contain no-repeat;
+  mask: center / contain no-repeat;
 }
 
 .entry-links {
