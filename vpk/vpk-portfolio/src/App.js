@@ -114,7 +114,7 @@ function App() {
         <div className="area-note">
           <div aria-live="polite">
             {area === null ? (
-              <p>Select an area to see what I do.</p>
+              <p>Select an area to learn more.</p>
             ) : (
               <>
                 <p>
