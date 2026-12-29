@@ -445,6 +445,10 @@ button {
   text-align: center;
 }
 
+.last-updated {
+  font-size: 15px;
+}
+
 /* ---------------- PHONES AND SMALL TABLETS ---------------- */
 
 /* Keep this width in step with useNarrow in App.js. */

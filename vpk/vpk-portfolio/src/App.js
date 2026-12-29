@@ -146,7 +146,10 @@ function App() {
       <Work workRef={workRef} narrow={narrow} view={view} setView={setView} />
 
       <footer className="site-footer">
-        &copy; {new Date().getFullYear()} Victoria Puck-Karam
+        <p>&copy; {new Date().getFullYear()} Victoria Puck-Karam</p>
+        <p className="last-updated">
+          Last updated: {new Date(document.lastModified).toLocaleDateString()}
+        </p>
       </footer>
     </div>
   );
