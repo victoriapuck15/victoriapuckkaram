@@ -2,394 +2,277 @@ import React, { useEffect, useRef, useState } from "react";
 import "./App.css";
 import headshot from "./headshot.jpg";
 import resume from "./Victoria_Puck_Karam_Resume_2026.pdf";
-import { BiLogoGithub, BiLogoLinkedinSquare } from "react-icons/bi";
-import { MdOutlineMailOutline } from "react-icons/md";
-import projects from "./projects";
-import Slider from "react-slick";
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
-import timelineData from "./timeline";
-import awards from "./awards";
+import {
+  FaArrowUpRightFromSquare,
+  FaAward,
+  FaChalkboardUser,
+  FaChevronLeft,
+  FaChevronRight,
+  FaEnvelope,
+  FaFileLines,
+  FaFolderOpen,
+  FaGithub,
+  FaImage,
+  FaLinkedin,
+} from "react-icons/fa6";
+import { areas, sections } from "./content";
+import SkillGraph from "./SkillGraph";
+
+const linkIcons = {
+  github: FaGithub,
+  paper: FaFileLines,
+  slides: FaChalkboardUser,
+  poster: FaImage,
+  folder: FaFolderOpen,
+  award: FaAward,
+  web: FaArrowUpRightFromSquare,
+};
+
+// True on phones and small tablets, where a chosen entry replaces the list.
+// Keep the width in step with the media query in App.css.
+function useNarrow() {
+  const query = "(max-width: 959px)";
+  const [narrow, setNarrow] = useState(() => window.matchMedia(query).matches);
+  useEffect(() => {
+    const media = window.matchMedia(query);
+    const update = () => setNarrow(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+  return narrow;
+}
+
+function scrollToElement(element) {
+  if (!element) return;
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  element.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
+}
 
 function App() {
-  const [navScrolled, setNavScrolled] = useState(false);
-  const [selectedProject, setSelectedProject] = useState(null);
-  const [selectedTimelineEvent, setSelectedTimelineEvent] = useState(null);
-  const [activeSlide, setActiveSlide] = useState(0);
+  const narrow = useNarrow();
+  const workRef = useRef(null);
+  const [area, setArea] = useState(0);
+  // Which tab and entry are showing. "open" only matters on narrow screens.
+  const [view, setView] = useState({ tab: "work", index: 0, open: false });
 
-
-  useEffect(() => {
-    const handleScroll = () => setNavScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  const openArea = () => {
+    const [tab, index] = areas[area].opens;
+    setView({ tab, index, open: true });
+    scrollToElement(workRef.current);
+  };
 
   return (
     <div className="App">
-      <HeroSection />
-<main className="content">
-  <Section id="intro" title="">
-<div className="section-intro">
-  Below you'll find a showcase of projects, awards, and experiences. Click on any item to learn more.
-</div>
-</Section>
-  <Section id="projects" title="">
-    <div className="projects-wrapper">
-      <div className="slider-column">
-         <h2 className="section-heading">Projects</h2>
-        <Slider {...settings} beforeChange={(_, next) => setActiveSlide(next)}>
-          {projects.map((proj, idx) => (
-            <ProjectCard
-              key={proj.id}
-              title={proj.title}
-              description={proj.description}
-              color={proj.color}
-              icon1={proj.icon1}
-              icon2={proj.icon2}
-              icon3={proj.icon3}
-              active={idx === activeSlide}
-              onClick={() => setSelectedProject(proj)}
-            />
-          ))}
-        </Slider>
-<div className="awards-column">
-  <h2 className="section-heading">Awards & Certifications</h2>
-  <div className="awards-wrapper">
-    {awards.map((award) => {
-      if (award.type === "badge") {
-        return (
-          <a
-            key={award.id}
-            href={award.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="award-badge"
-            title={award.name}
-          >
-            <img src={award.image} alt={award.name} />
-          </a>
-        );
-      } else if (award.type === "icon") {
-        const Icon = award.icon;
-        return (
-          <a
-            key={award.id}
-            href={award.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="award-icon"
-            title={award.name}
-          >
-            <Icon size={50} />
-          </a>
-        );
-      }
-      return null;
-    })}
-  </div>
-</div>
-
-      </div>
-      <div className="text-column">
-        <h2 className="section-heading">Experience</h2>
-        <div className="timeline-wrapper">
-          {timelineData.map((event) => (
-            <TimelineEvent
-              key={event.id}
-              event={event}
-              onClick={() => setSelectedTimelineEvent(event)}
-            />
-          ))}
-        </div>
-      </div>
-      {selectedTimelineEvent && (
-        <TimelineModal
-          event={selectedTimelineEvent}
-          onClose={() => setSelectedTimelineEvent(null)}
-        />
-      )}
-    </div>
-  </Section>
-</main>
-      {selectedProject && (
-        <ProjectModal
-          project={selectedProject}
-          onClose={() => setSelectedProject(null)}
-        />
-      )}
-<footer className="site-footer">
-  <span className="footer-name">&copy; {new Date().getFullYear()} Victoria Puck-Karam</span><br />
-  <span className="footer-updated">Last updated: {new Date(document.lastModified).toLocaleDateString()}</span>
-</footer>
-
-    </div>
-  );
-}
-
-
-function HeroSection() {
-  return (
-    <section className="hero fade-section">
-      <SocialIcons />
-      <div className="hero-text">
-        <h1 className="hero-name">Victoria Puck-Karam</h1>
-        <p className="hero-title">Software Engineer | Backend & AI Systems</p>
-        <p className="hero-blurb">
-          Building scalable backend systems and AI-powered platforms that drive real-world impact.
-        </p>
-        <a href={resume} 
-        target="_blank"
-        rel="noopener noreferrer"
-        className="resume-button">
-        See Resume
-        </a>
-
-      </div>
-      <div className="hero-photo">
-        <img src={headshot} alt="Victoria Puck-Karam" />
-      </div>
-    </section>
-  );
-}
-
-// Lets a clickable card be opened with Enter or Space as well as the mouse.
-function cardButtonProps(onClick, focusable = true) {
-  return {
-    onClick,
-    role: "button",
-    tabIndex: focusable ? 0 : -1,
-    "aria-haspopup": "dialog",
-    onKeyDown: (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        onClick();
-      }
-    },
-  };
-}
-
-// Shared pop-up: closes on Escape, keeps keyboard focus inside while open,
-// and returns focus to the card that opened it.
-function Modal({ label, onClose, children }) {
-  const contentRef = useRef(null);
-  const closeRef = useRef(null);
-  const onCloseRef = useRef(onClose);
-
-  useEffect(() => {
-    onCloseRef.current = onClose;
-  });
-
-  useEffect(() => {
-    const opener = document.activeElement;
-    closeRef.current.focus();
-
-    const handleKeyDown = (e) => {
-      if (e.key === "Escape") {
-        onCloseRef.current();
-        return;
-      }
-      if (e.key !== "Tab") return;
-      const focusable = contentRef.current.querySelectorAll("a[href], button");
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (!contentRef.current.contains(document.activeElement)) {
-        e.preventDefault();
-        first.focus();
-      } else if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
-    };
-
-    document.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.removeEventListener("keydown", handleKeyDown);
-      if (opener && opener.focus) opener.focus({ preventScroll: true });
-    };
-  }, []);
-
-  return (
-    <div className="modal-overlay" onClick={onClose}>
-      <div
-        className="modal-content"
-        ref={contentRef}
-        role="dialog"
-        aria-modal="true"
-        aria-label={label}
-        onClick={(e) => e.stopPropagation()}
-      >
-        <button
-          className="close-button"
-          ref={closeRef}
-          onClick={onClose}
-          aria-label="Close"
-        >
-          &times;
-        </button>
-        {children}
-      </div>
-    </div>
-  );
-}
-
-function TimelineEvent({ event, onClick }) {
-  return (
-    <div
-      className="timeline-event"
-      {...cardButtonProps(onClick)}
-    >
-      <div className="timeline-header">
-        <h3 className="company-name">{event.company}</h3>
-        <h4 className="role-title">{event.role}</h4>
-      </div>
-      <p className="timeline-description">{event.description}</p>
-      <div className="timeline-skills">
-        {event.skills.map((iconClass, idx) => (
-          <i key={idx} className={iconClass} aria-hidden="true"></i>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-
-function TimelineModal({ event, onClose }) {
-  return (
-    <Modal label={`${event.role}, ${event.company}`} onClose={onClose}>
-
-       
-        {event.company && (
-          <h3 className="company-name">{event.company}</h3>
-        )}
-        {event.role && (
-          <h4 className="role-title">{event.role}</h4>
-        )}
-
-        <ul className="modal-bullets">
-          {event.details.bullets.map((bullet, idx) => (
-            <li key={idx}>{bullet}</li>
-          ))}
-        </ul>
-
-        {event.details.link && (
-          <a
-            href={event.details.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="modal-link"
-          >
-            View More
-          </a>
-        )}
-    </Modal>
-  );
-}
-
-
-
-function Section({ title, children, id }) {
-  return (
-    <section id={id} className="page-section fade-section">
-      {title && <h2>{title}</h2>}
-      {children}
-    </section>
-  );
-}
-
-function ProjectCard({ title, description, color, active, onClick, icon1, icon2, icon3 }) {
-  return (
-    <div
-      className="card"
-      style={{ backgroundColor: color }}
-      {...cardButtonProps(onClick, active)}
-    >
-      <div className="card-text">
-        <h3>{title}</h3>
-        <p>{description}</p>
-        <div className="card-icons">
-          <i className={icon1} aria-hidden="true"></i>
-          <i className={icon2} aria-hidden="true"></i>
-          <i className={icon3} aria-hidden="true"></i>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-
-
-
-function ProjectModal({ project, onClose }) {
-  return (
-    <Modal label={project.title} onClose={onClose}>
-        <h2>{project.title}</h2>
-        <p className="modal-description">{project.description}</p>
-
-        <div className="modal-links">
-          {project.links.map((link, idx) => (
-            <a key={idx} href={link.url} target="_blank" rel="noopener noreferrer">
-              {link.label}
+      <header className="landing">
+        <div className="landing-text">
+          <h1>
+            Victoria <span className="nowrap">Puck-Karam</span>
+          </h1>
+          <p className="landing-title">Backend and AI engineer</p>
+          <div className="landing-links">
+            <a
+              className="primary-link"
+              href="#work"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToElement(workRef.current);
+              }}
+            >
+              See my work
             </a>
-          ))}
+            <a className="resume-link" href={resume} target="_blank" rel="noopener noreferrer">
+              Resume
+            </a>
+            <span className="social-links">
+              <a
+                href="https://www.linkedin.com/in/victoriapuckkaram/"
+                aria-label="LinkedIn"
+                title="LinkedIn"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <FaLinkedin aria-hidden="true" />
+              </a>
+              <a
+                href="https://github.com/victoriapuck15"
+                aria-label="GitHub"
+                title="GitHub"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <FaGithub aria-hidden="true" />
+              </a>
+              <a href="mailto:vbp5103@gmail.com" aria-label="Email" title="Email">
+                <FaEnvelope aria-hidden="true" />
+              </a>
+            </span>
+          </div>
         </div>
 
-        <h3>{project.section1}</h3>
-        <p>{project.researchQuestion}</p>
+        <SkillGraph
+          areas={areas}
+          active={area}
+          onSelect={setArea}
+          narrow={narrow}
+          photo={headshot}
+        />
 
-        <h3>Techniques Used</h3>
-        <ul>
-          {project.techniques.map((tech, idx) => (
-            <li key={idx}>{tech}</li>
-          ))}
-        </ul>
+        <div className="area-note">
+          <div aria-live="polite">
+            <p>
+              <strong>{areas[area].name}.</strong> {areas[area].text}
+            </p>
+            <p className="area-skills">{areas[area].skills.join(", ")}</p>
+          </div>
+          <button type="button" className="text-button" onClick={openArea}>
+            See this work
+          </button>
+        </div>
+      </header>
 
-        <h3>{project.lastTitle}</h3>
-        <p>{project.outcomes}</p>
-    </Modal>
-  );
-}
+      <Work workRef={workRef} narrow={narrow} view={view} setView={setView} />
 
-function SocialIcons() {
-  return (
-    <div className="social-icons">
-      <a href="mailto:vbp5103@gmail.com" aria-label="Email">
-        <MdOutlineMailOutline size={35} />
-      </a>
-      <a href="https://www.linkedin.com/in/victoriapuckkaram/" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
-        <BiLogoLinkedinSquare size={35} />
-      </a>
-      <a href="https://github.com/victoriapuck15" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
-        <BiLogoGithub size={35} />
-      </a>
+      <footer className="site-footer">
+        &copy; {new Date().getFullYear()} Victoria Puck-Karam
+      </footer>
     </div>
   );
 }
 
-const settings = {
-  dots: true,
-  arrows: true,
-  infinite: false,
-  speed: 500,
-  slidesToShow: 1,
-  centerPadding: '0px',
-  slidesToScroll: 1,
-  responsive: [
-    {
-      breakpoint: 1024,
-      settings: {
-        slidesToShow: 1,
-        slidesToScroll: 1,
-      },
-    },
-  ],
-};
+function Work({ workRef, narrow, view, setView }) {
+  const { tab, index, open } = view;
+  const { items } = sections[tab];
+  const listRef = useRef(null);
+  const backRef = useRef(null);
+  const moveFocus = useRef(null);
 
+  // On narrow screens the list and the entry swap places, so focus follows.
+  useEffect(() => {
+    if (moveFocus.current === "back" && backRef.current) {
+      backRef.current.focus({ preventScroll: true });
+    }
+    if (moveFocus.current === "list" && listRef.current) {
+      listRef.current.querySelectorAll("button")[index].focus({ preventScroll: true });
+    }
+    moveFocus.current = null;
+  }, [open, index]);
 
+  const choose = (next) => {
+    if (narrow) {
+      moveFocus.current = "back";
+      workRef.current.scrollIntoView({ block: "start" });
+    }
+    setView({ tab, index: next, open: true });
+  };
 
+  const goBack = () => {
+    moveFocus.current = "list";
+    workRef.current.scrollIntoView({ block: "start" });
+    setView({ tab, index, open: false });
+  };
 
+  return (
+    <main id="work" className="work" ref={workRef}>
+      <nav className="tabs" aria-label="Sections">
+        {Object.keys(sections).map((key) => (
+          <button
+            key={key}
+            type="button"
+            aria-pressed={key === tab}
+            onClick={() => setView({ tab: key, index: 0, open: false })}
+          >
+            {sections[key].label}
+          </button>
+        ))}
+      </nav>
 
+      <div className="work-columns">
+        {(!narrow || !open) && (
+          <ol className="entry-list" ref={listRef}>
+            {items.map((item, i) => (
+              <li key={item.name}>
+                <button
+                  type="button"
+                  aria-pressed={!narrow && i === index}
+                  onClick={() => choose(i)}
+                >
+                  <span className="entry-dot" aria-hidden="true" />
+                  <span className="entry-label">
+                    <span className="entry-name">{item.name}</span>
+                    <span className="entry-sub">{item.sub}</span>
+                  </span>
+                  <FaChevronRight className="entry-arrow" aria-hidden="true" />
+                </button>
+              </li>
+            ))}
+          </ol>
+        )}
+        {(!narrow || open) && (
+          <Entry
+            key={`${tab}-${index}`}
+            item={items[index]}
+            onBack={narrow ? goBack : null}
+            backRef={backRef}
+          />
+        )}
+      </div>
+    </main>
+  );
+}
+
+function Entry({ item, onBack, backRef }) {
+  const [showTech, setShowTech] = useState(false);
+  const points = showTech ? item.tech : item.points;
+
+  return (
+    <section className="entry" aria-live="polite">
+      {onBack && (
+        <button type="button" className="back-button" ref={backRef} onClick={onBack}>
+          <FaChevronLeft aria-hidden="true" /> Back
+        </button>
+      )}
+      <div>
+        <h2>{item.name}</h2>
+        <p className="entry-meta">{item.meta}</p>
+      </div>
+      {!showTech && <p className="entry-lead">{item.lead}</p>}
+      {points.map(([heading, text]) => (
+        <p key={heading}>
+          <strong>{heading}</strong> {text}
+        </p>
+      ))}
+      {showTech && item.tools && (
+        <p>
+          <strong>Tools.</strong> {item.tools.join(", ")}
+        </p>
+      )}
+      {item.links && (
+        <div className="entry-links">
+          {item.links.map(([icon, label, href]) => {
+            const Icon = linkIcons[icon];
+            return (
+              <a
+                key={href}
+                href={href}
+                aria-label={label}
+                title={label}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Icon aria-hidden="true" />
+              </a>
+            );
+          })}
+        </div>
+      )}
+      {item.tech && (
+        <button type="button" className="text-button" onClick={() => setShowTech(!showTech)}>
+          {showTech ? "Back to overview" : "Technical detail"}
+        </button>
+      )}
+    </section>
+  );
+}
 
 export default App;
